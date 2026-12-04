@@ -12,8 +12,11 @@ if [[ -n "${EFS_MOUNT_POINT:-}" ]] && mountpoint -q "$EFS_MOUNT_POINT"; then
   # explicitly to link .claude, .claude.json, gh/pup config and Codex auth onto EFS.
   /workspaces/obsidian/.devcontainer/bin/default-post-install-efs-hook
 
-  mkdir -p "$EFS_MOUNT_POINT/.ai-dev"
-  [ -e ~/.ai-dev ] || ln -s "$EFS_MOUNT_POINT/.ai-dev" ~/.ai-dev
+  # ~/.claude/settings.json runs hooks from ~/.dev/hooks.
+  for dir in .ai-dev .dev; do
+    mkdir -p "$EFS_MOUNT_POINT/$dir"
+    [ -e ~/"$dir" ] || ln -s "$EFS_MOUNT_POINT/$dir" ~/"$dir"
+  done
 fi
 
 # The repo checkout is per-instance; .ai-dev lives on EFS.
