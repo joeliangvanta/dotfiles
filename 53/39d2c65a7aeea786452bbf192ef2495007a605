@@ -1,0 +1,19 @@
+post-start-install.sh
+  s_807b736537222f::t_e0cb345fe6e572 15-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "5339d2c65a7aeea786452bbf192ef2495007a605",
+  "prompts": {},
+  "sessions": {
+    "s_807b736537222f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_807b736537222f",
+        "model": "unknown"
+      },
+      "human_author": "Xiaozhou (Joe) Liang <joe.liang@vanta.com>"
+    }
+  }
+}
